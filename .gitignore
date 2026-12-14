@@ -1,0 +1,10 @@
+sadasc_data/
+sadasc_runs/
+results_algos/
+__pycache__/
+.venv/
+.env
+*.pt
+*.pth
+*.pkl
+*.zip
