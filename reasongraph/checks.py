@@ -131,8 +131,8 @@ class Checks(unittest.TestCase):
             return {client: {"count": len(batches.dataset), "loss": 1.0, "accuracy": 0.5}
                     for client, batches in tests.items()}
 
-        with patch("sadasc.run.train_client", side_effect=fake_train), patch(
-            "sadasc.run.evaluate_clients", side_effect=fake_evaluate
+        with patch("reasongraph.run.train_client", side_effect=fake_train), patch(
+            "reasongraph.run.evaluate_clients", side_effect=fake_evaluate
         ):
             history = {}
             next_state, first = run_round(start, domains, model, history, args, 1)
@@ -174,10 +174,10 @@ class Checks(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "run"
-            argv = ["sadasc.run", "--output", str(output), "--clients", "2", "--rounds", "2",
+            argv = ["reasongraph.run", "--output", str(output), "--clients", "2", "--rounds", "2",
                     "--local-epochs", "1", "--permutations", "2", "--batch-size", "8"]
-            with patch("sys.argv", argv), patch("sadasc.run.CNN", TinyCNN), patch(
-                "sadasc.run.load_domain", side_effect=lambda *args: (Digits(12, 40), Digits(8, 41))
+            with patch("sys.argv", argv), patch("reasongraph.run.CNN", TinyCNN), patch(
+                "reasongraph.run.load_domain", side_effect=lambda *args: (Digits(12, 40), Digits(8, 41))
             ):
                 main()
             self.assertEqual({item.name for item in output.iterdir()}, {

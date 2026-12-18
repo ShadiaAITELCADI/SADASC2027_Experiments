@@ -10,4 +10,5 @@ __pycache__/
 .env
 sadasc_data/
 sadasc_runs/
+reasongraph_runs/
 results_algos/

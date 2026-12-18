@@ -1,3 +1,9 @@
+# ReasonGraph-FL
+
+ReasonGraph-FL is an experiment in the CLARITY-FL research framework. See the [experiment guide](reasongraph/README.md) for setup, QuickPod launch commands, and result export.
+
+## Legacy FedGA-Meta documentation
+
 # 🧠 FedGA-Meta: Genetic and Meta-Learning Aggregation for Federated Learning in Industrial Cyber-Physical Systems
 
 ## 📘 Overview
